@@ -167,6 +167,5 @@ changeLanguage(savedLang);
 <?php if (isset($_GET['success'])): ?>
 <script>alert("Opération réussie !");</script>
 <?php endif; ?>
-use candidat;
 </body>
 </html>

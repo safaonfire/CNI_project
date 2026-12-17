@@ -39,7 +39,7 @@ CREATE TABLE `admin` (
 --
 
 INSERT INTO `admin` (`id`, `cin`, `email`, `mdp`) VALUES
-(1, '88888888', 'azerty@gmail.com', '$2y$10$oRe0UkjNTn9qj6lqysKxtOZ9Spzhw90w3C89SlB7Qtje6whlsmjUK');
+(1, '88888888', 'admin@example.com', '$2y$10$oRe0UkjNTn9qj6lqysKxtOZ9Spzhw90w3C89SlB7Qtje6whlsmjUK');
 
 -- --------------------------------------------------------
 
@@ -63,11 +63,11 @@ CREATE TABLE `candidat` (
 --
 
 INSERT INTO `candidat` (`id`, `cin`, `nom`, `prenom`, `tel`, `email`, `mdp`, `ddn`) VALUES
-(2, '00000000', 'test', 'tttt', '99887766', 'htdcteij@gmail.com', '$2y$10$Qvq/Ahsv1ECRa2BeuL6ziOKLMl/aj/fZGaD.S1DO/pMVr4oxrbrB.', '2026-01-16'),
-(3, '12345678', 'balloumi', 'adem', '55231689', 'balloumiadem11@gmail.com', '$2y$10$Rhcn70H8WeEHBEETy9jX0uwEy0pPutjfr7hmuDBIejVyxc15FC0yS', '2001-05-12'),
-(7, '11685416', 'balloumi', 'safa', '55881968', 'safeballoumi263@gmail.com', '$2y$10$LtA9aG2m6XfoZeYG7xDV5.bUySekfoGtf0wAnERdO9rSYEYXbLgjy', '1998-11-10'),
-(8, '11679581', 'Balloumi', 'Syrine', '55902411', 'balloumisyrine43@gmail.com', '$2y$10$SE47u9sG5F8cibJpZsLbjeT6H8yvcmI3fZbujsGS57n8QrNw3FpvS', '1989-04-11'),
-(9, '87654321', 'hrigua', 'aida', '55514557', 'aidahrigua10@gmail.com', '$2y$10$gz9yCFha/pYjoffcoCv3Ju4YTxfRnha45NiK13vlZ4LwvZcg.DTW.', '1975-10-11');
+(2, '00000000', 'Test', 'User', '00000000', 'test.user@example.com', '$2y$10$Qvq/Ahsv1ECRa2BeuL6ziOKLMl/aj/fZGaD.S1DO/pMVr4oxrbrB.', '1995-01-16'),
+(3, '12345678', 'Dupont', 'Jean', '20000001', 'jean.dupont@example.com', '$2y$10$Rhcn70H8WeEHBEETy9jX0uwEy0pPutjfr7hmuDBIejVyxc15FC0yS', '1995-05-12'),
+(7, '11685416', 'Martin', 'Sophie', '20000002', 'sophie.martin@example.com', '$2y$10$LtA9aG2m6XfoZeYG7xDV5.bUySekfoGtf0wAnERdO9rSYEYXbLgjy', '1992-11-10'),
+(8, '11679581', 'Bernard', 'Claire', '20000003', 'claire.bernard@example.com', '$2y$10$SE47u9sG5F8cibJpZsLbjeT6H8yvcmI3fZbujsGS57n8QrNw3FpvS', '1989-04-11'),
+(9, '87654321', 'Moreau', 'Aida', '20000004', 'aida.moreau@example.com', '$2y$10$gz9yCFha/pYjoffcoCv3Ju4YTxfRnha45NiK13vlZ4LwvZcg.DTW.', '1980-10-11');
 
 -- --------------------------------------------------------
 

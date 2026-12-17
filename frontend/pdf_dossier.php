@@ -1,4 +1,12 @@
 <?php
+session_start();
+
+// Only the logged-in candidat may download their own dossier
+if (!isset($_SESSION['cin']) || $_SESSION['role'] !== 'candidat') {
+    header("Location: ../frontend/login.php");
+    exit;
+}
+
 use Dompdf\Dompdf;
 require_once __DIR__ . "/../libs/dompdf/autoload.inc.php";
 require_once __DIR__ . "/../backend/config/connexion.php";
@@ -7,12 +15,18 @@ $candidat_id = $_GET['id'] ?? 0;
 if ($candidat_id == 0) die("ID candidat manquant !");
 
 $con = new Connexion();
-$pdo = $con->getPDO(); 
+$pdo = $con->getPDO();
 
 $stmt = $pdo->prepare("SELECT * FROM candidat WHERE id = ?");
 $stmt->execute([$candidat_id]);
 $candidat = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$candidat) die("Candidat non trouvé !");
+
+// Confirm the requested dossier belongs to the session's candidat
+if ($candidat['cin'] !== $_SESSION['cin']) {
+    http_response_code(403);
+    die("Accès refusé.");
+}
 
 $stmt2 = $pdo->prepare("SELECT * FROM dossier_candidat WHERE candidat_id = ?");
 $stmt2->execute([$candidat_id]);

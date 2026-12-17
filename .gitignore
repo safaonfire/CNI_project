@@ -2,3 +2,5 @@ vendor/
 libs/
 composer.lock
 smtp_test.php
+backend/config/smtp.php
+gestionconcour.sql

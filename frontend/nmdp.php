@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/../backend/config/connexion.php"; 
+require_once __DIR__ . "/../backend/config/connexion.php";
+require_once __DIR__ . "/../backend/config/smtp.php";
 
 require 'PHPMailer/src/PHPMailer.php';
 require 'PHPMailer/src/SMTP.php';
@@ -42,14 +43,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             try {
                 $mail->isSMTP();
-                $mail->Host = 'smtp.gmail.com';
-                $mail->SMTPAuth = true;
-                $mail->Username = 'safeballoumi263@gmail.com';      
-                $mail->Password = 'nvjl xxru wqns jpfz';          
-                $mail->SMTPSecure = 'tls';
-                $mail->Port = 587;
+                $mail->Host       = SMTP_HOST;
+                $mail->SMTPAuth   = true;
+                $mail->Username   = SMTP_USER;
+                $mail->Password   = SMTP_PASS;
+                $mail->SMTPSecure = SMTP_SECURE;
+                $mail->Port       = SMTP_PORT;
 
-                $mail->setFrom('safeballoumi263@gmail.com', 'CNI');
+                $mail->setFrom(SMTP_USER, SMTP_FROM_NAME);
                 $mail->addAddress($user['email']);
                 $mail->Subject = 'Votre nouveau mot de passe';
                 $mail->Body = "Bonjour,\n\nVotre nouveau mot de passe est : $newPassword";

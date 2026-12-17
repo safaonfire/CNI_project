@@ -63,7 +63,7 @@ if ($password !== $confirm) {
     exit;
 }
 
-/* Âge >= 27 */
+/* Âge >= 25 */
 $dateNaissance = new DateTime($dob);
 $aujourdhui = new DateTime();
 $age = $aujourdhui->diff($dateNaissance)->y;
