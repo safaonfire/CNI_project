@@ -1,0 +1,4 @@
+vendor/
+libs/
+composer.lock
+smtp_test.php
